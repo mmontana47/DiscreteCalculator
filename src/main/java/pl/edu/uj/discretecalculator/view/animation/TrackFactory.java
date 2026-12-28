@@ -57,7 +57,7 @@ public class TrackFactory {
         String treeEdgeColor = "#333333";
 
         for (Vertex<String> currentNode : visitOrder) {
-            String nodeId = String.valueOf(currentNode.getId());
+            String nodeId = currentNode.getValue();
             SearchAlgorithmFrame frame = new SearchAlgorithmFrame("Visiting vertex " + nodeId);
 
             int componentIndex = componentMap.get(currentNode);
@@ -320,13 +320,13 @@ public class TrackFactory {
         track.addFrame(new ColoringFrame("Greedy Vertex Coloring started"));
 
         for (var step : result.getHistory()) {
-            String desc = "Node [" + step.activeNode.getId() + "] assigned smallest available color: " + step.assignedColor;
+            String desc = "Node [" + step.activeNode.getValue() + "] assigned smallest available color: " + step.assignedColor;
             ColoringFrame frame = new ColoringFrame(desc);
-            frame.setActiveVertexId(String.valueOf(step.activeNode.getId()));
+            frame.setActiveVertexId(step.activeNode.getValue());
 
             for (var entry : step.colorsSnapshot.entrySet()) {
                 String hexColor = getColorHexForIndex(entry.getValue());
-                frame.getVertexColors().put(String.valueOf(entry.getKey().getId()), hexColor);
+                frame.getVertexColors().put(entry.getKey().getValue(), hexColor);
             }
             track.addFrame(frame);
         }
@@ -376,7 +376,7 @@ public class TrackFactory {
         int currentK = 0;
 
         for (var step : result.getHistory()) {
-            String vId = String.valueOf(step.activeNode.getId());
+            String vId = step.activeNode.getValue();
 
             if (step.maxColorsAllowed > currentK) {
                 currentK = step.maxColorsAllowed;

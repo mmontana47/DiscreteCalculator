@@ -23,11 +23,13 @@ public class GraphDocument {
     public static class EdgeDto {
         public String source;
         public String target;
+        public Double weight; // null, jeśli krawędź nie ma wagi
 
         public EdgeDto() {}
-        public EdgeDto(String source, String target) {
+        public EdgeDto(String source, String target, Double weight) {
             this.source = source;
             this.target = target;
+            this.weight = weight;
         }
     }
 

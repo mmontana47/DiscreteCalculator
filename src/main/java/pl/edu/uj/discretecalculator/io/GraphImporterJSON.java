@@ -3,6 +3,7 @@ package pl.edu.uj.discretecalculator.io;
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 import pl.edu.uj.discretecalculator.controller.CanvasManager;
+import pl.edu.uj.discretecalculator.view.EdgeDrawn;
 import pl.edu.uj.discretecalculator.view.VertexDrawn;
 import pl.edu.uj.discretecalculator.view.builder.BuilderContext;
 
@@ -39,6 +40,7 @@ public final class GraphImporterJSON {
     static void applyToCanvas(GraphDocument doc, BuilderContext ctx) {
         CanvasManager canvas = ctx.canvas();
         canvas.clear();
+        canvas.setDirected(doc.graph.isDirected);
 
         Map<String, VertexDrawn> idToVertex = new HashMap<>();
         for(GraphDocument.VertexDto vertex : doc.graph.vertices){
@@ -54,7 +56,8 @@ public final class GraphImporterJSON {
             if(s == null || t == null) continue;
 
             // Używamy edgeCounter zamiast "s-t"
-            canvas.createEdge(String.valueOf(edgeCounter++), s, t, ctx.onEdgeClick());
+            EdgeDrawn created = canvas.createEdge(String.valueOf(edgeCounter++), s, t, ctx.onEdgeClick());
+            if (edge.weight != null) created.setWeightText(String.valueOf(edge.weight));
         }
     }
 }

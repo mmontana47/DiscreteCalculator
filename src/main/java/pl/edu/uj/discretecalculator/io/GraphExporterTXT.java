@@ -23,16 +23,18 @@ public class GraphExporterTXT {
         try (java.io.BufferedWriter writer = java.nio.file.Files.newBufferedWriter(file.toPath(), java.nio.charset.StandardCharsets.UTF_8)) {
             int n = vertices.size();
             int m = edges.size();
-            int isDirected = 0;
+            int isDirected = canvas.isDirected() ? 1 : 0;
 
             // Pierwsza linijka: n m [flaga]
             writer.write(n + " " + m + " " + isDirected);
             writer.newLine();
 
             for (EdgeDrawn edge : edges) {
-                int u = vertexToIndex.get(edge.getSource());
-                int v = vertexToIndex.get(edge.getTarget());
-                writer.write(u + " " + v);
+                // Format OI: wierzchołki numerowane od 1, tak jak w GraphImporterTXT
+                int u = vertexToIndex.get(edge.getSource()) + 1;
+                int v = vertexToIndex.get(edge.getTarget()) + 1;
+                Double weight = canvas.exportedWeight(edge);
+                writer.write(u + " " + v + (weight != null ? " " + weight : ""));
                 writer.newLine();
             }
         }

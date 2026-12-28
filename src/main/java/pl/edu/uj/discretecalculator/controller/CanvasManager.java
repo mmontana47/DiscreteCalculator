@@ -76,6 +76,17 @@ public class CanvasManager {
     public void setDirected(boolean value) { directed.set(value); }
     public BooleanProperty weightedProperty() { return weighted; }
 
+    // Waga krawędzi do zapisu w pliku; null, gdy graf nie jest ważony albo waga nie jest liczbą
+    public Double exportedWeight(EdgeDrawn edge) {
+        if (!weighted.get()) return null;
+        try {
+            double weight = Double.parseDouble(edge.getWeightText());
+            return Double.isFinite(weight) ? weight : null;
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
     public VertexDrawn createVertex(double x, double y, Consumer<VertexDrawn> onClick, BooleanSupplier canDrag) {
         VertexDrawn vertex = new VertexDrawn(x, y, nextAvailableId(), onClick, canDrag);
         attachVertex(vertex);

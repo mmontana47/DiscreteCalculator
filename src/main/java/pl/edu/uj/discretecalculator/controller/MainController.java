@@ -256,6 +256,8 @@ public class MainController {
             if (isTxt) GraphImporterTXT.importFromTxt(file, buildContext());
             else GraphImporterJSON.importFrom(file, buildContext());
 
+            syncGraphOptions();
+
             history.clear();
             refreshUndoRedoState();
             kickLiveLayout(1);
@@ -265,6 +267,14 @@ public class MainController {
             a.setHeaderText("Import exception");
             a.showAndWait();
         }
+    }
+
+    // Ustawia pola "Directed" i "Weighted" zgodnie z wczytanym grafem
+    private void syncGraphOptions() {
+        directedCheckbox.setSelected(canvas.isDirected());
+        boolean hasWeights = canvas.getEdges().stream().anyMatch(e -> !e.getWeightText().isEmpty());
+        weightedCheckbox.setSelected(hasWeights);
+        if (hasWeights) setDefaultWeights();
     }
 
     @FXML
@@ -848,8 +858,10 @@ public class MainController {
 
         Map<String, Vertex<String>> dictionary = new HashMap<>();
 
+        // Nazwa wierzchołka może być dowolna, więc id w grafie to jego pozycja na liście
+        int nextVertexId = 0;
         for (VertexDrawn vd : canvas.getVertices()) {
-            Vertex<String> v = new Vertex<>(Integer.parseInt(vd.getVertexId()), vd.getVertexId());
+            Vertex<String> v = new Vertex<>(nextVertexId++, vd.getVertexId());
             mathGraph.addVertex(v);
             dictionary.put(vd.getVertexId(), v);
         }
