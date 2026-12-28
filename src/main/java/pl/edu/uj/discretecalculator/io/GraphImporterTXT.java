@@ -1,6 +1,7 @@
 package pl.edu.uj.discretecalculator.io;
 
 import pl.edu.uj.discretecalculator.controller.CanvasManager;
+import pl.edu.uj.discretecalculator.view.EdgeDrawn;
 import pl.edu.uj.discretecalculator.view.VertexDrawn;
 import pl.edu.uj.discretecalculator.view.builder.BuilderContext;
 
@@ -28,6 +29,7 @@ public class GraphImporterTXT {
             boolean isDirected = (header.length > 2 && header[2].equals("1"));
 
             canvas.clear();
+            canvas.setDirected(isDirected);
             VertexDrawn[] createdVertices = new VertexDrawn[n];
 
             double paneW = canvas.getGraphPane().getWidth();
@@ -55,11 +57,13 @@ public class GraphImporterTXT {
                 int v = Integer.parseInt(edgeData[1])-1;
 
                 if (u >= 0 && u < n && v >= 0 && v < n) {
-                    canvas.createEdge(String.valueOf(i), createdVertices[u], createdVertices[v], ctx.onEdgeClick());
+                    EdgeDrawn edge = canvas.createEdge(String.valueOf(i), createdVertices[u], createdVertices[v], ctx.onEdgeClick());
+                    // Opcjonalna trzecia kolumna: waga krawędzi
+                    if (edgeData.length > 2) edge.setWeightText(String.valueOf(Double.parseDouble(edgeData[2])));
                 }
             }
         } catch (NumberFormatException e) {
-            throw new IOException("Invalid input. Natural numbers expected.");
+            throw new IOException("Invalid input. Expected edges in the form: u v [weight]");
         }
     }
 }

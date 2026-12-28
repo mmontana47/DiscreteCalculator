@@ -67,9 +67,12 @@ public final class GraphExporterTikZ {
         for (int i = 0; i < edges.size(); i++) {
             EdgeDrawn e = edges.get(i);
             String arrow = directed ? "->" : "-";
+            Double weight = canvas.exportedWeight(e);
+            String weightNode = (weight != null)
+                    ? "node[rectangle, draw=none, minimum size=0pt, inner sep=1pt] {" + weight + "} " : "";
             String color = (e.getUserStrokeColor() != null) ? ", color=ec" + i : "";
             sb.append("\\draw[").append(arrow).append(color).append("] (")
-              .append(e.getSource().getVertexId()).append(") -- (")
+              .append(e.getSource().getVertexId()).append(") -- ").append(weightNode).append("(")
               .append(e.getTarget().getVertexId()).append(");\n");
         }
         sb.append("\\end{pgfonlayer}\n");

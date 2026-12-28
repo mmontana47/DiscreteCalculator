@@ -34,14 +34,14 @@ public final class GraphExporterJSON {
         doc.graph.vertices = new ArrayList<>();
         doc.graph.edges = new ArrayList<>();
         doc.layout = new LinkedHashMap<>();
-        doc.graph.isDirected = false;
+        doc.graph.isDirected = canvas.isDirected();
 
         for(VertexDrawn vertex : canvas.getVertices()){
             doc.graph.vertices.add(new GraphDocument.VertexDto(vertex.getVertexId()));
             doc.layout.put(vertex.getVertexId(), new GraphDocument.Position(vertex.getLayoutX(), vertex.getLayoutY()));
         }
         for(EdgeDrawn edge : canvas.getEdges()){
-            doc.graph.edges.add(new GraphDocument.EdgeDto(edge.getSource().getVertexId(), edge.getTarget().getVertexId()));
+            doc.graph.edges.add(new GraphDocument.EdgeDto(edge.getSource().getVertexId(), edge.getTarget().getVertexId(), canvas.exportedWeight(edge)));
         }
         return doc;
     }
